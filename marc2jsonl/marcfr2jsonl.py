@@ -19,7 +19,7 @@ def transpose_to_ldj(record):
     for field in record:
         if isint(field.tag):
             if field.is_control_field():
-                json_record[field.tag] = [field.data]
+                json_record.setdefault(field.tag, []).append(field.data)
             else:
                 ind = "".join(field.indicators).replace(" ", "_")
                 ind_obj = []
